@@ -128,6 +128,10 @@ function initTags() {
   kanjiData.forEach(k => k.tags.forEach(t => tagCount.set(t, (tagCount.get(t) || 0) + 1)));
   $('cntTag').textContent = kanjiData.filter(k => k.tags.length).length;
   $('cntMean').textContent = kanjiData.filter(k => meanings[k.kanji]).length;
+  // ヘッダーにも同じ数字を出す（規模の目安）
+  $('cntAll').textContent = kanjiData.length;
+  $('cntTagTop').textContent = $('cntTag').textContent;
+  $('cntMeanTop').textContent = $('cntMean').textContent;
   $('tagGroup').style.display = tagCount.size ? '' : 'none';   // タグが無い間は欄ごと隠す
 }
 function renderSelStrokes() {
