@@ -220,12 +220,20 @@ function update() {
   renderSelTags();
   renderSelStrokes();
   renderSummaries();
+  $('quickStart').hidden = hasConditions();   // 条件が1つでもあるときは隠す（押すと条件が消えてしまうため）
   $('tagFirst').classList.toggle('active', state.tagFirst);
   $('tagFirst').setAttribute('aria-pressed', state.tagFirst);
   document.querySelectorAll('.vs-btn').forEach(b => b.setAttribute('aria-pressed', (b.dataset.view === 'compact') === compact));
   syncURL();
   if ($('modal').classList.contains('open')) renderPicker();
   if ($('selModal').classList.contains('open')) renderSel();
+}
+
+// 検索条件が1つでも指定されているか（入力欄の入力中の文字も含む。並べ替え・表示の設定は条件に含めない）
+function hasConditions() {
+  return !!($('readingInput').value.trim() || $('partInput').value.trim() || $('exInput').value.trim()) ||
+    state.readings.length > 0 ||
+    [state.groups, state.chars, state.tags, state.rads, state.xchars, state.xgroups, state.strokes].some(s => s.size > 0);
 }
 
 // 折りたたんだ欄の見出しに、選んでいる条件を短く表示する（表示は textContent なので安全）
@@ -253,7 +261,8 @@ const meaningOf = it => meanings[it.kanji] || null;
 function partsHTML(item) {
   const sel = new Set([...state.chars, ...typedChars()]);
   [...state.groups].forEach(id => { const g = groupMap.get(id); if (g) g.members.forEach(m => sel.add(m)); });
-  const all = [...item._parts];
+  // 珍しい漢字（拡張漢字：U+20000以降）のパーツは、端末によって□になるので表示しない（検索の対象には残る）
+  const all = [...item._parts].filter(p => p.codePointAt(0) < 0x20000);
   const shown = all.slice(0, 10), rest = all.length - shown.length;
   return `<div class="kc-parts"><span class="lb">パーツ</span>${shown.map(p => `<span class="part-chip${sel.has(p) ? ' hit' : ''}">${esc(p)}</span>`).join('')}${rest > 0 ? `<span class="part-more">ほか${rest}</span>` : ''}</div>`;
 }
@@ -886,11 +895,12 @@ $('tagFirst').onclick = () => { state.tagFirst = !state.tagFirst; update(); };
 document.querySelectorAll('.quick-chip').forEach(b => {
   b.onclick = () => {
     clearConditions();   // プリセット同士が重ならないよう、まず条件をすべてクリアする
-    const v = b.dataset.qval, groups = document.querySelectorAll('.filter-group');
+    // タグ名（data-qval）は tags.json と同じ名前にする。タグ名を変えたら index.html のここも直す（CLAUDE.md 参照）
+    const v = b.dataset.qval;
     let target = null;
-    if (b.dataset.qkind === 'part') { state.chars.add(norm(v)); state.xchars.delete(norm(v)); target = groups[0]; }
+    if (b.dataset.qkind === 'part') { state.chars.add(norm(v)); state.xchars.delete(norm(v)); target = $('partGroup'); }
     if (b.dataset.qkind === 'tag') { state.tags.add(v); target = $('tagGroup'); }
-    if (b.dataset.qkind === 'reading') { if (!state.readings.some(x => toHira(x) === toHira(v))) state.readings.push(v); target = groups[2]; }
+    if (b.dataset.qkind === 'reading') { if (!state.readings.some(x => toHira(x) === toHira(v))) state.readings.push(v); target = $('readingGroup'); }
     update();
     if (target) target.open = true;
     document.querySelector('.result-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });

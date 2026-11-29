@@ -37,7 +37,7 @@
 </div>
 
 <!-- 探し方クイックスタート：押すと条件がセットされ、結果まで移動する -->
-<div class="quick">
+<div class="quick" id="quickStart">
   <div class="quick-title">ためしに探してみる</div>
   <div class="quick-chips">
     <button type="button" class="chip quick-chip" data-qkind="part" data-qval="日">「日」を含む字</button>
@@ -67,7 +67,7 @@
 
 <!-- 検索条件：見出しをタップで開閉。name を同じにすると、1つ開くと他は自動で閉じる -->
 <div class="search-box">
-  <details class="filter-group" name="filter">
+  <details class="filter-group" name="filter" id="partGroup">
     <summary><span class="fg-name">パーツ</span><span class="fg-sum" id="sumParts">指定なし</span></summary>
     <div class="fg-body">
       <input type="text" id="partInput" aria-label="パーツ" placeholder="例: 車 日 氵" enterkeyhint="enter" autocomplete="off">
@@ -91,7 +91,7 @@
     </div>
   </details>
 
-  <details class="filter-group" name="filter">
+  <details class="filter-group" name="filter" id="readingGroup">
     <summary><span class="fg-name">読み</span><span class="fg-sum" id="sumReadings">指定なし</span></summary>
     <div class="fg-body">
       <input type="text" id="readingInput" aria-label="読み" placeholder="例: はる, み, てる など" enterkeyhint="enter" autocomplete="off">
