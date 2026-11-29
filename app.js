@@ -249,6 +249,15 @@ function renderSummaries() {
 // 字義（meanings.json）がある字だけ説明を表示する
 const meaningOf = it => meanings[it.kanji] || null;
 
+// カードに「含まれるパーツ」を表示する（条件で指定中のパーツは朱で強調）
+function partsHTML(item) {
+  const sel = new Set([...state.chars, ...typedChars()]);
+  [...state.groups].forEach(id => { const g = groupMap.get(id); if (g) g.members.forEach(m => sel.add(m)); });
+  const all = [...item._parts];
+  const shown = all.slice(0, 10), rest = all.length - shown.length;
+  return `<div class="kc-parts"><span class="lb">パーツ</span>${shown.map(p => `<span class="part-chip${sel.has(p) ? ' hit' : ''}">${esc(p)}</span>`).join('')}${rest > 0 ? `<span class="part-more">ほか${rest}</span>` : ''}</div>`;
+}
+
 // 漢字カード：左＝漢字（カード全体の縦中央）、右＝タグ／読み（無い種類の行は出さない）／字義
 function cardHTML(item) {
   const on = usable(item.readings.on).map(esc).join(' / ');
@@ -268,6 +277,7 @@ function cardHTML(item) {
       <div class="kc-read">${line('音', on)}${line('訓', kun)}${line('名', na)}</div>
       ${m ? `<div class="kc-desc">${esc(m.m)}</div>` : ''}
       ${m && m.place ? `<div class="kanji-place">国・都市の一文字表記：${esc(m.place)}</div>` : ''}
+      ${partsHTML(item)}
     </div>
   </div>`;
 }

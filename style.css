@@ -124,8 +124,8 @@ input[type=text]::placeholder{color:var(--ink-3)}
 .kanji-card{--kc-col:84px;--kc-size:3.3rem;--kc-col:clamp(84px,26cqi,112px);--kc-size:clamp(3.3rem,16cqi,4.3rem);
   container-type:inline-size;display:flex;flex-direction:column;background:var(--surface);border-radius:6px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
 /* カードの高さいっぱいに広げる（PCで左右のカードの高さがそろい、漢字の位置もそろう） */
-.kc-body{flex:1;display:grid;grid-template-columns:var(--kc-col) minmax(0,1fr) 92px;grid-template-rows:auto auto auto auto;min-height:136px}
-.kc-char{grid-column:1;grid-row:1/5;position:relative;margin:10px 0;border-right:1px solid var(--line)}
+.kc-body{flex:1;display:grid;grid-template-columns:var(--kc-col) minmax(0,1fr) 92px;grid-template-rows:auto auto auto auto auto;min-height:136px}
+.kc-char{grid-column:1;grid-row:1/6;position:relative;margin:10px 0;border-right:1px solid var(--line)}
 /* 漢字の中心を、カードの上から40%の位置に固定する */
 .kc-charbox{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center}
 .kanji-char{display:block;font-family:var(--mincho);font-size:var(--kc-size);font-weight:700;color:var(--head);line-height:1}
@@ -139,6 +139,12 @@ input[type=text]::placeholder{color:var(--ink-3)}
 .okuri{font-weight:300;font-size:.85em;color:var(--ink-3)}
 .kc-desc{grid-column:2/-1;grid-row:3;padding:8px 12px 10px 10px;font-family:var(--mincho);font-size:.95rem;color:var(--ink-2);line-height:1.6}
 .kanji-place{grid-column:2/-1;grid-row:4;font-size:.72rem;color:var(--ink-3);padding:0 12px 10px 10px;margin-top:-4px}
+/* カード下部：含まれるパーツ（指定中のパーツは朱で強調） */
+.kc-parts{grid-column:2/-1;grid-row:5;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:0 12px 10px 10px}
+.kc-parts .lb{font-size:.7rem;color:var(--ink-3);margin-right:2px}
+.part-chip{font-size:.78rem;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--ink-2);background:var(--surface-2)}
+.part-chip.hit{border-color:var(--mark);color:var(--mark);font-weight:bold}
+.part-more{font-size:.72rem;color:var(--ink-3)}
 .kanji-tag{background:transparent;border:1px solid var(--tag-line);font-size:.75rem;padding:1px 6px;border-radius:3px;color:var(--tag-ink)}
 .fav{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--star-off);line-height:1;padding:0;min-width:var(--tap);min-height:var(--tap)}
 .fav.on{color:var(--star)}
