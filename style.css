@@ -51,6 +51,11 @@ header p{font-family:var(--mincho);font-size:.85rem;color:var(--ink-3);margin:0}
 .head-stats{font-size:.75rem;color:var(--ink-3);margin-top:8px;letter-spacing:.03em}
 /* 売りの一文（常時表示）：特徴がひと目で伝わるように、左に朱の線 */
 .lead{margin:0 auto 14px;font-size:.9rem;line-height:1.8;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:6px;padding:10px 14px}
+/* 探し方クイックスタート */
+.quick{margin:0 auto 16px}
+.quick-title{font-size:.8rem;color:var(--ink-3);margin-bottom:6px}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px}
+.quick-chip{border-color:var(--line-2);background:var(--surface)}
 .intro{margin:0 0 8px;font-size:.88rem;color:var(--ink-2);line-height:1.8}
 .intro p{margin:0 0 4px}
 .about{max-width:800px;margin:0 auto 16px;font-size:.85rem;color:var(--ink-2);line-height:1.7;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 14px}

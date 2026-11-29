@@ -872,6 +872,19 @@ onEnter('exInput', () => {
 });
 $('exMode').addEventListener('change', renderPicker);
 $('tagFirst').onclick = () => { state.tagFirst = !state.tagFirst; update(); };
+// 探し方クイックスタート：例を押すと条件をセットし、対応する欄を開いて結果まで移動する
+document.querySelectorAll('.quick-chip').forEach(b => {
+  b.onclick = () => {
+    const v = b.dataset.qval, groups = document.querySelectorAll('.filter-group');
+    let target = null;
+    if (b.dataset.qkind === 'part') { state.chars.add(norm(v)); state.xchars.delete(norm(v)); target = groups[0]; }
+    if (b.dataset.qkind === 'tag') { state.tags.add(v); target = $('tagGroup'); }
+    if (b.dataset.qkind === 'reading') { if (!state.readings.some(x => toHira(x) === toHira(v))) state.readings.push(v); target = groups[2]; }
+    update();
+    if (target) target.open = true;
+    document.querySelector('.result-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+});
 // 表示の切り替え：押したほうの表示にする（今と同じほうを押しても何もしない）
 document.querySelectorAll('.vs-btn').forEach(b => b.onclick = () => {
   const c = b.dataset.view === 'compact';
