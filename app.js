@@ -885,6 +885,7 @@ $('tagFirst').onclick = () => { state.tagFirst = !state.tagFirst; update(); };
 // 探し方クイックスタート：例を押すと条件をセットし、対応する欄を開いて結果まで移動する
 document.querySelectorAll('.quick-chip').forEach(b => {
   b.onclick = () => {
+    clearConditions();   // プリセット同士が重ならないよう、まず条件をすべてクリアする
     const v = b.dataset.qval, groups = document.querySelectorAll('.filter-group');
     let target = null;
     if (b.dataset.qkind === 'part') { state.chars.add(norm(v)); state.xchars.delete(norm(v)); target = groups[0]; }
@@ -1016,11 +1017,13 @@ $('openStrokes').onclick = () => openSel('stroke');
 $('selClose').onclick = () => closeSheet('selModal');
 $('selModal').onclick = e => { if (e.target.id === 'selModal') closeSheet('selModal'); };
 $('selClear').onclick = () => { if (SEL[selKind]) { SEL[selKind].set().clear(); update(); } };
-$('clearAll').onclick = () => {
+// 条件をすべてクリアする（「条件をすべてクリア」ボタンと、クイックスタートのプリセットで共用）
+function clearConditions() {
   $('readingInput').value = ''; $('partInput').value = ''; $('exInput').value = '';
   state.strokes.clear(); state.tagFirst = false;
   state.groups.clear(); state.chars.clear(); state.tags.clear(); state.rads.clear(); state.xchars.clear(); state.xgroups.clear(); viaInput.clear();
-  state.readings = []; state.rmode = 'or'; update();
-};
+  state.readings = []; state.rmode = 'or';
+}
+$('clearAll').onclick = () => { clearConditions(); update(); };
 
 loadData();
