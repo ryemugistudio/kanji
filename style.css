@@ -48,9 +48,11 @@ button,select,input{font:inherit;color:inherit}
 header{text-align:center;margin-bottom:16px;padding:8px 0 16px;border-bottom:1px solid var(--line)}
 header h1{font-family:var(--mincho);font-weight:600;font-size:1.5rem;letter-spacing:.12em;color:var(--head);margin:8px 0 6px}
 header p{font-family:var(--mincho);font-size:.85rem;color:var(--ink-3);margin:0}
-.head-stats{font-size:.75rem;color:var(--ink-3);margin-top:8px;letter-spacing:.03em}
-/* 売りの一文（常時表示）：特徴がひと目で伝わるように、左に朱の線 */
-.lead{margin:0 auto 14px;font-size:.9rem;line-height:1.8;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:6px;padding:10px 14px}
+/* リード文の下の数字と補足（他のボックスと同じ、まっすぐな枠線で統一） */
+.lead-meta{margin:0 auto 16px}
+.head-stats{font-size:.82rem;color:var(--ink-2);margin:0;letter-spacing:.03em}
+.lead-note{font-size:.78rem;color:var(--ink-3);margin:4px 0 0;line-height:1.6}
+.lead{margin:0 auto 10px;font-size:.9rem;line-height:1.8;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
 /* 探し方クイックスタート */
 .quick{margin:0 auto 16px}
 .quick-title{font-size:.8rem;color:var(--ink-3);margin-bottom:6px}
@@ -74,7 +76,7 @@ header p{font-family:var(--mincho);font-size:.85rem;color:var(--ink-3);margin:0}
 .filter-group[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .fg-name{flex:none;min-width:4.5em;font-family:var(--mincho);font-weight:600;font-size:1.05rem;letter-spacing:.04em}
 .fg-sum{flex:1;min-width:0;font-size:.85rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fg-sum.has{color:var(--ink)}
+.fg-sum.has{color:var(--mark);font-weight:600}
 .fg-body{padding:2px 4px 18px}
 .clear-row{display:flex;justify-content:flex-end;margin-top:12px}
 @media (prefers-reduced-motion: reduce){.filter-group>summary::after{transition:none}}
@@ -115,7 +117,6 @@ input[type=text]::placeholder{color:var(--ink-3)}
 .result-bar label{font-size:.85rem;color:var(--ink-2)}
 .result-bar select,.sub select{min-height:40px;padding:4px 6px;border:1px solid var(--line-2);border-radius:6px;font-size:.9rem;background:var(--surface);color:var(--ink)}
 .sort-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sort-note{flex-basis:100%;font-size:.72rem;color:var(--ink-3);margin-top:-4px}
 
 /* ===== 漢字カード：左の列＝漢字、右側は上から タグ／読み／字義 ===== */
 .kanji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px}
