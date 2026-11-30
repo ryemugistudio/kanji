@@ -128,6 +128,10 @@ function initTags() {
   kanjiData.forEach(k => k.tags.forEach(t => tagCount.set(t, (tagCount.get(t) || 0) + 1)));
   $('cntTag').textContent = kanjiData.filter(k => k.tags.length).length;
   $('cntMean').textContent = kanjiData.filter(k => meanings[k.kanji]).length;
+  // ヘッダーにも同じ数字を出す（規模の目安）
+  $('cntAll').textContent = kanjiData.length;
+  $('cntTagTop').textContent = $('cntTag').textContent;
+  $('cntMeanTop').textContent = $('cntMean').textContent;
   $('tagGroup').style.display = tagCount.size ? '' : 'none';   // タグが無い間は欄ごと隠す
 }
 function renderSelStrokes() {
@@ -216,12 +220,20 @@ function update() {
   renderSelTags();
   renderSelStrokes();
   renderSummaries();
+  $('quickStart').hidden = hasConditions();   // 条件が1つでもあるときは隠す（押すと条件が消えてしまうため）
   $('tagFirst').classList.toggle('active', state.tagFirst);
   $('tagFirst').setAttribute('aria-pressed', state.tagFirst);
   document.querySelectorAll('.vs-btn').forEach(b => b.setAttribute('aria-pressed', (b.dataset.view === 'compact') === compact));
   syncURL();
   if ($('modal').classList.contains('open')) renderPicker();
   if ($('selModal').classList.contains('open')) renderSel();
+}
+
+// 検索条件が1つでも指定されているか（入力欄の入力中の文字も含む。並べ替え・表示の設定は条件に含めない）
+function hasConditions() {
+  return !!($('readingInput').value.trim() || $('partInput').value.trim() || $('exInput').value.trim()) ||
+    state.readings.length > 0 ||
+    [state.groups, state.chars, state.tags, state.rads, state.xchars, state.xgroups, state.strokes].some(s => s.size > 0);
 }
 
 // 折りたたんだ欄の見出しに、選んでいる条件を短く表示する（表示は textContent なので安全）
@@ -245,6 +257,16 @@ function renderSummaries() {
 // 字義（meanings.json）がある字だけ説明を表示する
 const meaningOf = it => meanings[it.kanji] || null;
 
+// カードに「含まれるパーツ」を表示する（条件で指定中のパーツは朱で強調）
+function partsHTML(item) {
+  const sel = new Set([...state.chars, ...typedChars()]);
+  [...state.groups].forEach(id => { const g = groupMap.get(id); if (g) g.members.forEach(m => sel.add(m)); });
+  // 珍しい漢字（拡張漢字：U+20000以降）のパーツは、端末によって□になるので表示しない（検索の対象には残る）
+  const all = [...item._parts].filter(p => p.codePointAt(0) < 0x20000);
+  const shown = all.slice(0, 10), rest = all.length - shown.length;
+  return `<div class="kc-parts"><span class="lb">パーツ</span>${shown.map(p => `<span class="part-chip${sel.has(p) ? ' hit' : ''}">${esc(p)}</span>`).join('')}${rest > 0 ? `<span class="part-more">ほか${rest}</span>` : ''}</div>`;
+}
+
 // 漢字カード：左＝漢字（カード全体の縦中央）、右＝タグ／読み（無い種類の行は出さない）／字義
 function cardHTML(item) {
   const on = usable(item.readings.on).map(esc).join(' / ');
@@ -264,6 +286,7 @@ function cardHTML(item) {
       <div class="kc-read">${line('音', on)}${line('訓', kun)}${line('名', na)}</div>
       ${m ? `<div class="kc-desc">${esc(m.m)}</div>` : ''}
       ${m && m.place ? `<div class="kanji-place">国・都市の一文字表記：${esc(m.place)}</div>` : ''}
+      ${partsHTML(item)}
     </div>
   </div>`;
 }
@@ -868,6 +891,21 @@ onEnter('exInput', () => {
 });
 $('exMode').addEventListener('change', renderPicker);
 $('tagFirst').onclick = () => { state.tagFirst = !state.tagFirst; update(); };
+// 探し方クイックスタート：例を押すと条件をセットし、対応する欄を開いて結果まで移動する
+document.querySelectorAll('.quick-chip').forEach(b => {
+  b.onclick = () => {
+    clearConditions();   // プリセット同士が重ならないよう、まず条件をすべてクリアする
+    // タグ名（data-qval）は tags.json と同じ名前にする。タグ名を変えたら index.html のここも直す（CLAUDE.md 参照）
+    const v = b.dataset.qval;
+    let target = null;
+    if (b.dataset.qkind === 'part') { state.chars.add(norm(v)); state.xchars.delete(norm(v)); target = $('partGroup'); }
+    if (b.dataset.qkind === 'tag') { state.tags.add(v); target = $('tagGroup'); }
+    if (b.dataset.qkind === 'reading') { if (!state.readings.some(x => toHira(x) === toHira(v))) state.readings.push(v); target = $('readingGroup'); }
+    update();
+    if (target) target.open = true;
+    document.querySelector('.result-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+});
 // 表示の切り替え：押したほうの表示にする（今と同じほうを押しても何もしない）
 document.querySelectorAll('.vs-btn').forEach(b => b.onclick = () => {
   const c = b.dataset.view === 'compact';
@@ -989,11 +1027,13 @@ $('openStrokes').onclick = () => openSel('stroke');
 $('selClose').onclick = () => closeSheet('selModal');
 $('selModal').onclick = e => { if (e.target.id === 'selModal') closeSheet('selModal'); };
 $('selClear').onclick = () => { if (SEL[selKind]) { SEL[selKind].set().clear(); update(); } };
-$('clearAll').onclick = () => {
+// 条件をすべてクリアする（「条件をすべてクリア」ボタンと、クイックスタートのプリセットで共用）
+function clearConditions() {
   $('readingInput').value = ''; $('partInput').value = ''; $('exInput').value = '';
   state.strokes.clear(); state.tagFirst = false;
   state.groups.clear(); state.chars.clear(); state.tags.clear(); state.rads.clear(); state.xchars.clear(); state.xgroups.clear(); viaInput.clear();
-  state.readings = []; state.rmode = 'or'; update();
-};
+  state.readings = []; state.rmode = 'or';
+}
+$('clearAll').onclick = () => { clearConditions(); update(); };
 
 loadData();

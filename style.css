@@ -48,6 +48,16 @@ button,select,input{font:inherit;color:inherit}
 header{text-align:center;margin-bottom:16px;padding:8px 0 16px;border-bottom:1px solid var(--line)}
 header h1{font-family:var(--mincho);font-weight:600;font-size:1.5rem;letter-spacing:.12em;color:var(--head);margin:8px 0 6px}
 header p{font-family:var(--mincho);font-size:.85rem;color:var(--ink-3);margin:0}
+/* リード文の下の数字と補足（他のボックスと同じ、まっすぐな枠線で統一） */
+.lead-meta{margin:0 auto 16px}
+.head-stats{font-size:.82rem;color:var(--ink-2);margin:0;letter-spacing:.03em}
+.lead-note{font-size:.78rem;color:var(--ink-3);margin:4px 0 0;line-height:1.6}
+.lead{margin:0 auto 10px;font-size:.9rem;line-height:1.8;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+/* 探し方クイックスタート */
+.quick{margin:0 auto 16px}
+.quick-title{font-size:.8rem;color:var(--ink-3);margin-bottom:6px}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px}
+.quick-chip{border-color:var(--line-2);background:var(--surface)}
 .intro{margin:0 0 8px;font-size:.88rem;color:var(--ink-2);line-height:1.8}
 .intro p{margin:0 0 4px}
 .about{max-width:800px;margin:0 auto 16px;font-size:.85rem;color:var(--ink-2);line-height:1.7;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 14px}
@@ -66,7 +76,7 @@ header p{font-family:var(--mincho);font-size:.85rem;color:var(--ink-3);margin:0}
 .filter-group[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .fg-name{flex:none;min-width:4.5em;font-family:var(--mincho);font-weight:600;font-size:1.05rem;letter-spacing:.04em}
 .fg-sum{flex:1;min-width:0;font-size:.85rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fg-sum.has{color:var(--ink)}
+.fg-sum.has{color:var(--mark);font-weight:600}
 .fg-body{padding:2px 4px 18px}
 .clear-row{display:flex;justify-content:flex-end;margin-top:12px}
 @media (prefers-reduced-motion: reduce){.filter-group>summary::after{transition:none}}
@@ -107,7 +117,6 @@ input[type=text]::placeholder{color:var(--ink-3)}
 .result-bar label{font-size:.85rem;color:var(--ink-2)}
 .result-bar select,.sub select{min-height:40px;padding:4px 6px;border:1px solid var(--line-2);border-radius:6px;font-size:.9rem;background:var(--surface);color:var(--ink)}
 .sort-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sort-note{flex-basis:100%;font-size:.72rem;color:var(--ink-3);margin-top:-4px}
 
 /* ===== 漢字カード：左の列＝漢字、右側は上から タグ／読み／字義 ===== */
 .kanji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px}
@@ -116,8 +125,8 @@ input[type=text]::placeholder{color:var(--ink-3)}
 .kanji-card{--kc-col:84px;--kc-size:3.3rem;--kc-col:clamp(84px,26cqi,112px);--kc-size:clamp(3.3rem,16cqi,4.3rem);
   container-type:inline-size;display:flex;flex-direction:column;background:var(--surface);border-radius:6px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
 /* カードの高さいっぱいに広げる（PCで左右のカードの高さがそろい、漢字の位置もそろう） */
-.kc-body{flex:1;display:grid;grid-template-columns:var(--kc-col) minmax(0,1fr) 92px;grid-template-rows:auto auto auto auto;min-height:136px}
-.kc-char{grid-column:1;grid-row:1/5;position:relative;margin:10px 0;border-right:1px solid var(--line)}
+.kc-body{flex:1;display:grid;grid-template-columns:var(--kc-col) minmax(0,1fr) 92px;grid-template-rows:auto auto auto auto auto;min-height:136px}
+.kc-char{grid-column:1;grid-row:1/6;position:relative;margin:10px 0;border-right:1px solid var(--line)}
 /* 漢字の中心を、カードの上から40%の位置に固定する */
 .kc-charbox{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center}
 .kanji-char{display:block;font-family:var(--mincho);font-size:var(--kc-size);font-weight:700;color:var(--head);line-height:1}
@@ -131,6 +140,12 @@ input[type=text]::placeholder{color:var(--ink-3)}
 .okuri{font-weight:300;font-size:.85em;color:var(--ink-3)}
 .kc-desc{grid-column:2/-1;grid-row:3;padding:8px 12px 10px 10px;font-family:var(--mincho);font-size:.95rem;color:var(--ink-2);line-height:1.6}
 .kanji-place{grid-column:2/-1;grid-row:4;font-size:.72rem;color:var(--ink-3);padding:0 12px 10px 10px;margin-top:-4px}
+/* カード下部：含まれるパーツ（指定中のパーツは朱で強調） */
+.kc-parts{grid-column:2/-1;grid-row:5;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:0 12px 10px 10px}
+.kc-parts .lb{font-size:.7rem;color:var(--ink-3);margin-right:2px}
+.part-chip{font-size:.78rem;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--ink-2);background:var(--surface-2)}
+.part-chip.hit{border-color:var(--mark);color:var(--mark);font-weight:bold}
+.part-more{font-size:.72rem;color:var(--ink-3)}
 .kanji-tag{background:transparent;border:1px solid var(--tag-line);font-size:.75rem;padding:1px 6px;border-radius:3px;color:var(--tag-ink)}
 .fav{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--star-off);line-height:1;padding:0;min-width:var(--tap);min-height:var(--tap)}
 .fav.on{color:var(--star)}

@@ -29,6 +29,24 @@
   <p>パーツやイメージから、想いにぴったりの一字を探す</p>
 </header>
 
+<p class="lead">画数や読みだけでなく、<strong>字に含まれるパーツ</strong>や<strong>漢字のイメージ</strong>からも絞り込めるのが、このツールの特徴です。<br>「『日』を入れたい」「海のイメージがいい」といった探し方ができます。</p>
+
+<div class="lead-meta">
+  <p class="head-stats">対象 <span id="cntAll">―</span>字 ・ 字義あり <span id="cntMeanTop">―</span>字 ・ イメージタグ付き <span id="cntTagTop">―</span>字</p>
+  <p class="lead-note">よく使われる漢字や良い意味の漢字に、優先してタグを付けています。名づけでよく使われる字は十分カバーしています。</p>
+</div>
+
+<!-- 探し方クイックスタート：押すと条件がセットされ、結果まで移動する -->
+<div class="quick" id="quickStart">
+  <div class="quick-title">ためしに探してみる</div>
+  <div class="quick-chips">
+    <button type="button" class="chip quick-chip" data-qkind="part" data-qval="日">「日」を含む字</button>
+    <button type="button" class="chip quick-chip" data-qkind="part" data-qval="氵">さんずい（氵）の字</button>
+    <button type="button" class="chip quick-chip" data-qkind="tag" data-qval="海・水辺">イメージ「海・水辺」</button>
+    <button type="button" class="chip quick-chip" data-qkind="reading" data-qval="はる">読み「はる」</button>
+  </div>
+</div>
+
 <details class="about">
   <summary>このツールについて・使い方</summary>
   <div class="intro">
@@ -49,7 +67,7 @@
 
 <!-- 検索条件：見出しをタップで開閉。name を同じにすると、1つ開くと他は自動で閉じる -->
 <div class="search-box">
-  <details class="filter-group" name="filter">
+  <details class="filter-group" name="filter" id="partGroup">
     <summary><span class="fg-name">パーツ</span><span class="fg-sum" id="sumParts">指定なし</span></summary>
     <div class="fg-body">
       <input type="text" id="partInput" aria-label="パーツ" placeholder="例: 車 日 氵" enterkeyhint="enter" autocomplete="off">
@@ -73,7 +91,7 @@
     </div>
   </details>
 
-  <details class="filter-group" name="filter">
+  <details class="filter-group" name="filter" id="readingGroup">
     <summary><span class="fg-name">読み</span><span class="fg-sum" id="sumReadings">指定なし</span></summary>
     <div class="fg-body">
       <input type="text" id="readingInput" aria-label="読み" placeholder="例: はる, み, てる など" enterkeyhint="enter" autocomplete="off">
@@ -124,7 +142,6 @@
       <button type="button" class="vs-btn" data-view="compact" aria-pressed="false" aria-label="コンパクト表示" title="コンパクト表示"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg></button>
     </div>
   </div>
-  <div class="sort-note">よく使われる漢字や良い意味の漢字に、優先してタグを付けています。</div>
 </div>
 <div id="kanjiGrid" class="kanji-grid"></div>
 <div id="moreWrap" class="more-wrap"></div>
