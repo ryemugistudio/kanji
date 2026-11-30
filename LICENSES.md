@@ -7,7 +7,8 @@
 | parts.json | パーツ選択画面用の採用リスト（同上を元に選別） | GNU GPL v2 以降（COPYING.txt） |
 | groups.json | 形が変わるパーツのグループ定義（自作） | © 2026 Ryemugi Studio. All rights reserved. |
 | index.html・style.css・app.js | 画面（HTML）・見た目（CSS）・検索の処理（JavaScript） | © 2026 Ryemugi Studio. All rights reserved. |
-| ogp.png | SNS共有用の画像（文字はIPA明朝・IPA Pゴシックで描画） | © 2026 Ryemugi Studio. All rights reserved. |
+| ogp.png | SNS共有用の画像（文字は Noto Sans CJK JP で描画） | © 2026 Ryemugi Studio. All rights reserved. |
+| favicon.svg・favicon-32.png・apple-touch-icon.png | サイトのアイコン（「明」の字は Noto Sans CJK JP を図形に変換） | © 2026 Ryemugi Studio. All rights reserved. |
 | fonts/klee-one-semibold-base-v1.woff2・fonts/klee-one-semibold-ext-v1.woff2・fonts/klee-one-v1.css | 教科書体フォント「Klee One」SemiBold（Fontworks Inc.）を、表示に必要な文字ごとに2つのファイルに分けたもの | SIL Open Font License 1.1（fonts/KleeOne-OFL.txt）。Copyright 2020 The Klee Project Authors |
 | tags.json | イメージ・意味タグ（作者による独自の分類） | © 2026 Ryemugi Studio. All rights reserved. |
 | yomi_extra.json | 作者が追加した読み（名乗り読みの先頭に表示。KANJIDIC2とは別に管理） | © 2026 Ryemugi Studio. All rights reserved. |
